@@ -1,0 +1,10 @@
+{
+  "version": "1.0.0",
+  "versionCode": 1,
+  "releaseTag": "linux-v1.0.0",
+  "downloadUrl": "",
+  "sha256": "",
+  "releaseNotes": "Initial Linux/CLI release channel ready. First packaged release will be published by atax-remote-linux CI.",
+  "publishedAt": "2026-12-13T00:00:00Z",
+  "arch": "x86_64/arm64"
+}
