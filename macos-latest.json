@@ -1,0 +1,10 @@
+{
+  "version": "1.1.0",
+  "versionCode": 2,
+  "releaseTag": "macos-v1.1.0",
+  "downloadUrl": "",
+  "sha256": "",
+  "releaseNotes": "Initial macOS universal release channel ready. First universal build will be published by atax-remote-macos CI.",
+  "publishedAt": "2026-12-13T00:00:00Z",
+  "arch": "universal"
+}
