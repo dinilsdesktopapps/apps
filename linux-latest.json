@@ -3,8 +3,8 @@
   "versionCode": 2,
   "releaseTag": "linux-v1.1.0",
   "downloadUrl": "https://github.com/dinilsdesktopapps/apps/releases/download/linux-v1.1.0/atax-remote-linux.tar.gz",
-  "sha256": "fc8c7a4a33461d00ba06c54ea3c60236fcb80fe4866a7b540a34b04d15728982",
+  "sha256": "a439f50208204b7c190d268423880bcf6ca90a875ab1646d88c36a26012fe85b",
   "releaseNotes": "ATAX Remote Linux v1.1.0 (versionCode 2)",
-  "publishedAt": "2026-12-15T16:34:04Z",
+  "publishedAt": "2026-12-16T03:42:42Z",
   "arch": "x86_64/arm64"
 }
