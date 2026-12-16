@@ -1,0 +1,63 @@
+name: Publish macOS v1.1.0 Universal Release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout apps repo
+        uses: actions/checkout@v4
+
+      - name: Download and verify universal macOS artifact
+        run: |
+          set -euo pipefail
+          EXPECTED_SHA="6b3d858030e74b48a8f01fe04b69fdb4d7a77a7319aac4f3781aef1e3967997e"
+          FILE="ATAX-Remote-macOS-universal.zip"
+          curl -fSL -o "$FILE" "https://github.com/dinilmusick/atax-macos-v110-relay-20261216/releases/download/relay-v1.1.0/$FILE"
+          ACTUAL_SHA=$(sha256sum "$FILE" | awk '{print $1}')
+          echo "Expected: $EXPECTED_SHA"
+          echo "Actual:   $ACTUAL_SHA"
+          test "$ACTUAL_SHA" = "$EXPECTED_SHA"
+          echo "$ACTUAL_SHA  $FILE" > "${FILE}.sha256"
+
+      - name: Create GitHub Release macos-v1.1.0
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          if gh release view macos-v1.1.0 >/dev/null 2>&1; then
+            gh release upload macos-v1.1.0 ATAX-Remote-macOS-universal.zip ATAX-Remote-macOS-universal.zip.sha256 --clobber
+          else
+            gh release create macos-v1.1.0 ATAX-Remote-macOS-universal.zip ATAX-Remote-macOS-universal.zip.sha256 \
+              --title "ATAX Remote macOS v1.1.0 (Universal)" \
+              --notes "Universal macOS Menu Bar app (arm64 + x86_64) built locally from dinilsdesktopapps/atax-remote-macos@d5ba05a63d24bd18d4d260360fb860c6efa7dad7."
+          fi
+
+      - name: Update macos-latest.json and remove temporary workflow
+        run: |
+          set -euo pipefail
+          PUBLISHED_AT=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
+          cat > macos-latest.json <<EOF
+          {
+            "version": "1.1.0",
+            "versionCode": 2,
+            "releaseTag": "macos-v1.1.0",
+            "downloadUrl": "https://github.com/dinilsdesktopapps/apps/releases/download/macos-v1.1.0/ATAX-Remote-macOS-universal.zip",
+            "sha256": "6b3d858030e74b48a8f01fe04b69fdb4d7a77a7319aac4f3781aef1e3967997e",
+            "releaseNotes": "Universal macOS release (arm64 + x86_64) built from dinilsdesktopapps/atax-remote-macos@d5ba05a.",
+            "publishedAt": "$PUBLISHED_AT",
+            "arch": "universal"
+          }
+          EOF
+          rm -f .github/workflows/publish-macos-v1-1-0.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add macos-latest.json
+          git rm -f .github/workflows/publish-macos-v1-1-0.yml
+          git commit -m "Publish macOS v1.1.0 universal release and update macos-latest.json"
+          git push origin main
