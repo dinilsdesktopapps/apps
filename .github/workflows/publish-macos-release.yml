@@ -1,0 +1,124 @@
+name: Build and Publish macOS Release (Public CI)
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release version (e.g. 1.2.6)"
+        required: false
+        default: "1.2.6"
+      version_code:
+        description: "Monotonic integer versionCode"
+        required: false
+        default: "9"
+      source_ref:
+        description: "Branch, tag, or commit SHA of dinilsdesktopapps/atax-remote-macos"
+        required: false
+        default: "main"
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-publish-macos:
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - name: Checkout public apps repo
+        uses: actions/checkout@v4
+        with:
+          path: apps-repo
+          fetch-depth: 1
+
+      - name: Checkout macOS worker source repo
+        uses: actions/checkout@v4
+        with:
+          repository: dinilsdesktopapps/atax-remote-macos
+          ref: ${{ inputs.source_ref || 'main' }}
+          token: ${{ secrets.SOURCE_REPO_TOKEN }}
+          path: macos-src
+          persist-credentials: false
+
+      - name: Resolve release metadata
+        id: meta
+        run: |
+          VERSION="${{ inputs.version || '1.2.6' }}"
+          VERSION_CODE="${{ inputs.version_code || '9' }}"
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "version_code=${VERSION_CODE}" >> "$GITHUB_OUTPUT"
+          echo "release_tag=macos-v${VERSION}" >> "$GITHUB_OUTPUT"
+
+      - name: Run macOS Swift unit & architecture contract tests
+        working-directory: macos-src
+        run: |
+          swiftc -O -parse-as-library \
+            -framework Cocoa \
+            -framework SwiftUI \
+            -framework WebKit \
+            -framework Combine \
+            -framework CoreGraphics \
+            -framework CoreText \
+            -framework Security \
+            -target "$(uname -m)-apple-macos12.0" \
+            macos/WorkspaceManagement/WorkspaceModels.swift \
+            macos/WorkspaceManagement/WorkspaceStore.swift \
+            macos/Theme/AtaxThemePack.swift \
+            macos/Adapters/PlatformAdapters.swift \
+            macos/parity/AtaxAccountVault.swift \
+            macos/RemoteControlPlaneClient.swift \
+            macos/SelfUpdateManager.swift \
+            macos/RemoteAppShell.swift \
+            macos/tests/WorkspaceTests.swift \
+            -o /tmp/atax-macos-tests
+          /tmp/atax-macos-tests
+
+      - name: Build universal macOS app bundle
+        working-directory: macos-src
+        env:
+          ATAX_UNIVERSAL_MACOS: "1"
+          ATAX_VERSION: ${{ steps.meta.outputs.version }}
+          ATAX_VERSION_CODE: ${{ steps.meta.outputs.version_code }}
+        run: |
+          chmod +x macos/install-macos-menubar.sh
+          ./macos/install-macos-menubar.sh --bundle-only ./dist
+          ditto -c -k --sequesterRsrc --keepParent "./dist/ATAX Remote.app" "./dist/ATAX-Remote-macOS-universal.zip"
+          SHA256="$(shasum -a 256 ./dist/ATAX-Remote-macOS-universal.zip | awk '{print $1}')"
+          echo "${SHA256}  ATAX-Remote-macOS-universal.zip" > ./dist/ATAX-Remote-macOS-universal.zip.sha256
+          echo "sha256=${SHA256}" >> "$GITHUB_ENV"
+          ls -lh ./dist/
+
+      - name: Publish GitHub Release and update macos-latest.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.meta.outputs.version }}
+          VERSION_CODE: ${{ steps.meta.outputs.version_code }}
+          RELEASE_TAG: ${{ steps.meta.outputs.release_tag }}
+        run: |
+          TARGET_REPO="${{ github.repository }}"
+          ZIP_PATH="macos-src/dist/ATAX-Remote-macOS-universal.zip"
+          SHA_PATH="macos-src/dist/ATAX-Remote-macOS-universal.zip.sha256"
+          if gh release view "${RELEASE_TAG}" --repo "${TARGET_REPO}" >/dev/null 2>&1; then
+            gh release upload "${RELEASE_TAG}" "${ZIP_PATH}" "${SHA_PATH}" --repo "${TARGET_REPO}" --clobber
+          else
+            gh release create "${RELEASE_TAG}" "${ZIP_PATH}" "${SHA_PATH}" --repo "${TARGET_REPO}" \
+              --title "ATAX Remote macOS v${VERSION}" \
+              --notes "ATAX Remote macOS v${VERSION} (versionCode ${VERSION_CODE}, Universal arm64 + x86_64)"
+          fi
+          cd apps-repo
+          PUBLISHED_AT="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          jq -n \
+            --arg version "${VERSION}" \
+            --argjson versionCode "${VERSION_CODE}" \
+            --arg releaseTag "${RELEASE_TAG}" \
+            --arg downloadUrl "https://github.com/${TARGET_REPO}/releases/download/${RELEASE_TAG}/ATAX-Remote-macOS-universal.zip" \
+            --arg sha256 "${sha256}" \
+            --arg releaseNotes "ATAX Remote macOS v${VERSION} (versionCode ${VERSION_CODE}, universal)" \
+            --arg publishedAt "${PUBLISHED_AT}" \
+            --arg arch "universal" \
+            '{version:$version,versionCode:$versionCode,releaseTag:$releaseTag,downloadUrl:$downloadUrl,sha256:$sha256,releaseNotes:$releaseNotes,publishedAt:$publishedAt,arch:$arch}' > macos-latest.json
+          git config user.name "ATAX Release Bot"
+          git config user.email "release-bot@atax.local"
+          git pull --rebase origin main
+          git add macos-latest.json
+          git diff --cached --quiet || git commit -m "chore(macos): publish v${VERSION} (versionCode ${VERSION_CODE})"
+          git push origin main
