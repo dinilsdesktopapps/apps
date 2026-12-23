@@ -21,7 +21,7 @@ permissions:
 
 jobs:
   build-and-publish-macos:
-    runs-on: macos-15
+    runs-on: macos-latest
     timeout-minutes: 25
     steps:
       - name: Checkout public apps repo
