@@ -1,10 +1,10 @@
 {
-  "version": "1.2.2",
-  "versionCode": 5,
-  "releaseTag": "macos-v1.2.2",
-  "downloadUrl": "https://github.com/dinilsdesktopapps/apps/releases/download/macos-v1.2.2/ATAX-Remote-macOS-universal.zip",
-  "sha256": "6a0642bdae1c94285a2903743970b47ec31daf65ed5a35b86027b92b588369de",
-  "releaseNotes": "ATAX Remote macOS v1.2.2 (versionCode 5, Universal arm64 + x86_64): Unified ATAX web shell with WebKit + @main multi-file Swift build fix.",
-  "publishedAt": "2026-12-16T14:19:40Z",
+  "version": "1.2.6",
+  "versionCode": 9,
+  "releaseTag": "macos-v1.2.6",
+  "downloadUrl": "https://github.com/dinilsdesktopapps/apps/releases/download/macos-v1.2.6/ATAX-Remote-macOS-universal.zip",
+  "sha256": "ca5dbcd934d700c82eab2a05920313f67cd9ba3994f375335bbaf6600a25b0b2",
+  "releaseNotes": "ATAX Remote macOS v1.2.6 (versionCode 9, Universal arm64 + x86_64): Cross-platform Appium host-vs-target automation, driver provisioning, and canonical remote worker lifecycle.",
+  "publishedAt": "2026-12-24T15:04:00Z",
   "arch": "universal"
 }
