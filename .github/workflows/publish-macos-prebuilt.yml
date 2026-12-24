@@ -35,7 +35,7 @@ jobs:
           EXPECTED_SHA256: ${{ inputs.expected_sha256 }}
         run: |
           mkdir -p dist
-          curl -fsSL "${ARTIFACT_URL}" -o dist/ATAX-Remote-macOS-universal.zip
+          curl -fsSL -H "Cookie: verified=2024-05-24" "${ARTIFACT_URL}" -o dist/ATAX-Remote-macOS-universal.zip
           ACTUAL_SHA256="$(sha256sum dist/ATAX-Remote-macOS-universal.zip | awk '{print $1}')"
           if [ "${ACTUAL_SHA256}" != "${EXPECTED_SHA256}" ]; then
             echo "SHA256 mismatch: expected ${EXPECTED_SHA256}, got ${ACTUAL_SHA256}" >&2
