@@ -1,10 +1,10 @@
 {
-  "version": "1.2.6",
-  "versionCode": 9,
-  "releaseTag": "macos-v1.2.6",
-  "downloadUrl": "https://github.com/dinilsdesktopapps/apps/releases/download/macos-v1.2.6/ATAX-Remote-macOS-universal.zip",
-  "sha256": "ca5dbcd934d700c82eab2a05920313f67cd9ba3994f375335bbaf6600a25b0b2",
-  "releaseNotes": "ATAX Remote macOS v1.2.6 (versionCode 9, Universal arm64 + x86_64): Cross-platform Appium host-vs-target automation, driver provisioning, and canonical remote worker lifecycle.",
-  "publishedAt": "2026-12-24T15:04:00Z",
+  "version": "1.2.7",
+  "versionCode": 10,
+  "releaseTag": "macos-v1.2.7",
+  "downloadUrl": "https://github.com/dinilsdesktopapps/apps/releases/download/macos-v1.2.7/ATAX-Remote-macOS-universal.zip",
+  "sha256": "12ec6bb3bec18795cafb841c3397a0c3ebad8cac2d762fe07087da83fa4fe348",
+  "releaseNotes": "ATAX Remote macOS v1.2.7 (versionCode 10, Universal arm64 + x86_64): Cosmic Constellation UI parity across macOS, Linux, Android, and iOS.",
+  "publishedAt": "2026-12-24T18:41:00Z",
   "arch": "universal"
 }
