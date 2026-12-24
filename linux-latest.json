@@ -7,7 +7,7 @@
   "installCommand": "curl -fsSL https://github.com/dinilsdesktopapps/apps/releases/download/linux-v1.2.5/install-atax-remote.sh | bash",
   "sha256": "13047d623638021e448a6f27438df67d51e09781f4ea151d14204d32030216a9",
   "installSha256": "5c8d61675262919c8509dc77a3c12710965d0f51aea9476d37ab339e0abdc889",
-  "releaseNotes": "ATAX Remote Linux v1.2.5 (versionCode 12)",
-  "publishedAt": "2026-12-24T17:06:03Z",
+  "releaseNotes": "ATAX Remote Linux v1.2.5 (versionCode 12) - Cosmic Constellation UI parity",
+  "publishedAt": "2026-12-24T17:11:00Z",
   "arch": "x86_64/arm64"
 }
