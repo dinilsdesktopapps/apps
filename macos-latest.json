@@ -1,10 +1,10 @@
 {
-  "version": "1.2.7",
-  "versionCode": 10,
-  "releaseTag": "macos-v1.2.7",
-  "downloadUrl": "https://github.com/dinilsdesktopapps/apps/releases/download/macos-v1.2.7/ATAX-Remote-macOS-universal.zip",
-  "sha256": "12ec6bb3bec18795cafb841c3397a0c3ebad8cac2d762fe07087da83fa4fe348",
-  "releaseNotes": "ATAX Remote macOS v1.2.7 (versionCode 10, Universal arm64 + x86_64): Cosmic Constellation UI parity across macOS, Linux, Android, and iOS.",
-  "publishedAt": "2026-12-24T18:41:00Z",
+  "version": "1.2.8",
+  "versionCode": 11,
+  "releaseTag": "macos-v1.2.8",
+  "downloadUrl": "https://github.com/dinilsdesktopapps/apps/releases/download/macos-v1.2.8/ATAX-Remote-macOS-universal.zip",
+  "sha256": "3b39311c55cff10b368f05a6aa8287e22b451d89ec51f3c4a4e76ce04672d347",
+  "releaseNotes": "ATAX Remote macOS v1.2.8 (versionCode 11, Universal arm64 + x86_64): Full desktop automation parity with Linux worker (auto-enabled local policy, screen wake, owner-authorized unlock, live policy reload, guided 1-click UI).",
+  "publishedAt": "2026-12-25T18:34:43Z",
   "arch": "universal"
 }
