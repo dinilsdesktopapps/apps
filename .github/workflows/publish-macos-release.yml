@@ -4,17 +4,21 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Release version (e.g. 1.2.6)"
+        description: "Release version (e.g. 1.3.0)"
         required: false
-        default: "1.2.6"
+        default: "1.3.0"
       version_code:
         description: "Monotonic integer versionCode"
         required: false
-        default: "9"
+        default: "13"
       source_ref:
         description: "Branch, tag, or commit SHA of dinilsdesktopapps/atax-remote-macos"
         required: false
         default: "main"
+      publish:
+        description: "Publish GitHub Release and update macos-latest.json (true/false)"
+        required: false
+        default: "true"
 
 permissions:
   contents: write
@@ -42,11 +46,17 @@ jobs:
       - name: Resolve release metadata
         id: meta
         run: |
-          VERSION="${{ inputs.version || '1.2.6' }}"
-          VERSION_CODE="${{ inputs.version_code || '9' }}"
+          VERSION="${{ inputs.version || '1.3.0' }}"
+          VERSION_CODE="${{ inputs.version_code || '13' }}"
           echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
           echo "version_code=${VERSION_CODE}" >> "$GITHUB_OUTPUT"
           echo "release_tag=macos-v${VERSION}" >> "$GITHUB_OUTPUT"
+
+      - name: Run Node Local MCP & runtime contract tests
+        working-directory: macos-src
+        run: |
+          node --version
+          node --test runtime/local-mcp-server.test.mjs
 
       - name: Run macOS Swift unit & architecture contract tests
         working-directory: macos-src
@@ -66,8 +76,13 @@ jobs:
             macos/Adapters/PlatformAdapters.swift \
             macos/parity/AtaxAccountVault.swift \
             macos/RemoteControlPlaneClient.swift \
+            macos/RemoteAtaxCoreClient.swift \
+            macos/NeuraTabView.swift \
+            macos/TechneTabView.swift \
+            macos/LocalMcpSettingsView.swift \
             macos/SelfUpdateManager.swift \
             macos/RemoteAppShell.swift \
+            macos/AtaxFullAppShell.swift \
             macos/tests/WorkspaceTests.swift \
             -o /tmp/atax-macos-tests
           /tmp/atax-macos-tests
@@ -88,6 +103,7 @@ jobs:
           ls -lh ./dist/
 
       - name: Publish GitHub Release and update macos-latest.json
+        if: inputs.publish != 'false'
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ steps.meta.outputs.version }}
@@ -102,7 +118,7 @@ jobs:
           else
             gh release create "${RELEASE_TAG}" "${ZIP_PATH}" "${SHA_PATH}" --repo "${TARGET_REPO}" \
               --title "ATAX Remote macOS v${VERSION}" \
-              --notes "ATAX Remote macOS v${VERSION} (versionCode ${VERSION_CODE}, Universal arm64 + x86_64)"
+              --notes "ATAX Remote macOS v${VERSION} (versionCode ${VERSION_CODE}, Universal arm64 + x86_64): Full ATAX application (Neura, Techne, isolated Agora, consolidated Settings), independent loopback Local MCP Server, Global vs Local Vault metadata separation, and @atax/shared-core v1.0.0 parity."
           fi
           cd apps-repo
           PUBLISHED_AT="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
@@ -112,7 +128,7 @@ jobs:
             --arg releaseTag "${RELEASE_TAG}" \
             --arg downloadUrl "https://github.com/${TARGET_REPO}/releases/download/${RELEASE_TAG}/ATAX-Remote-macOS-universal.zip" \
             --arg sha256 "${sha256}" \
-            --arg releaseNotes "ATAX Remote macOS v${VERSION} (versionCode ${VERSION_CODE}, universal)" \
+            --arg releaseNotes "ATAX Remote macOS v${VERSION} (versionCode ${VERSION_CODE}, Universal arm64 + x86_64): Full ATAX application (Neura, Techne, isolated Agora, consolidated Settings), independent loopback Local MCP Server, Global vs Local Vault metadata separation, and @atax/shared-core v1.0.0 parity." \
             --arg publishedAt "${PUBLISHED_AT}" \
             --arg arch "universal" \
             '{version:$version,versionCode:$versionCode,releaseTag:$releaseTag,downloadUrl:$downloadUrl,sha256:$sha256,releaseNotes:$releaseNotes,publishedAt:$publishedAt,arch:$arch}' > macos-latest.json
