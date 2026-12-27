@@ -73,7 +73,7 @@ jobs:
             '{version:$version,versionCode:$versionCode,releaseTag:$releaseTag,downloadUrl:$downloadUrl,sha256:$sha256,releaseNotes:$releaseNotes,publishedAt:$publishedAt,arch:$arch}' > macos-latest.json
           git config user.name "ATAX Release Bot"
           git config user.email "release-bot@atax.local"
-          git pull --rebase origin main
           git add macos-latest.json
           git diff --cached --quiet || git commit -m "chore(macos): publish v${VERSION} (versionCode ${VERSION_CODE})"
+          git pull --rebase origin main
           git push origin main
