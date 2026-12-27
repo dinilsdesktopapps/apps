@@ -1,10 +1,10 @@
 {
-  "version": "1.2.9",
-  "versionCode": 12,
-  "releaseTag": "macos-v1.2.9",
-  "downloadUrl": "https://github.com/dinilsdesktopapps/apps/releases/download/macos-v1.2.9/ATAX-Remote-macOS-universal.zip",
-  "sha256": "bad66db550f209153ac0d2149f90acc669f946929b48abf5f191f0c281bb4134",
-  "releaseNotes": "ATAX Remote macOS v1.2.9 (versionCode 12, Universal arm64 + x86_64): Fault-isolated optional Appium loading, bundled runtime + SHA-256 manifest, atomic sync with strict self-test & rollback, recursive updater pre-flight checks, and worker-ctl crash-loop diagnostics.",
-  "publishedAt": "2026-12-26T18:54:47Z",
+  "version": "1.3.0",
+  "versionCode": 13,
+  "releaseTag": "macos-v1.3.0",
+  "downloadUrl": "https://github.com/dinilsdesktopapps/apps/releases/download/macos-v1.3.0/ATAX-Remote-macOS-universal.zip",
+  "sha256": "154e39c49a9134ac5f2b8650eb0b9df6d344c3fbc63cc8af8cd7ee1eb2646baf",
+  "releaseNotes": "ATAX Remote macOS v1.3.0 (versionCode 13, Universal arm64 + x86_64): Full ATAX application (Neura, Techne, Agora, Settings), independent loopback Local MCP Server, and @atax/shared-core v1.0.0 parity.",
+  "publishedAt": "2026-12-27T09:26:23Z",
   "arch": "universal"
 }
