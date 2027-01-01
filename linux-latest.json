@@ -5,9 +5,9 @@
   "downloadUrl": "https://github.com/dinilsdesktopapps/apps/releases/download/linux-v2.0.0/atax-remote-linux.tar.gz",
   "installScriptUrl": "https://github.com/dinilsdesktopapps/apps/releases/download/linux-v2.0.0/install-atax-remote.sh",
   "installCommand": "curl -fsSL https://github.com/dinilsdesktopapps/apps/releases/download/linux-v2.0.0/install-atax-remote.sh | bash",
-  "sha256": "d2c57848981906d3b347717bbc02337789ed7e17275c8d06d407153ecb1dace8",
+  "sha256": "919bd9d863d4b0667bb8baebe2e0b7d199d42fa470e19fa8cff1885693864035",
   "installSha256": "860ff4bc775bc9f3416667e0c47ccf22b7ed5ec5516963b9b48751a531308858",
   "releaseNotes": "ATAX Remote Linux v2.0.0 (versionCode 11)",
-  "publishedAt": "2026-12-27T09:38:21Z",
+  "publishedAt": "2027-01-01T09:41:29Z",
   "arch": "x86_64/arm64"
 }
