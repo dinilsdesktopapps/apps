@@ -1,14 +1,15 @@
 {
-  "version": "1.0.1",
-  "versionCode": 2,
-  "releaseTag": "ataverse-linux-v1.0.1",
-  "downloadUrl": "https://github.com/dinilsdesktopapps/apps/releases/download/ataverse-linux-v1.0.1/ataverse-remote-linux.tar.gz",
-  "installScriptUrl": "https://github.com/dinilsdesktopapps/apps/releases/download/ataverse-linux-v1.0.1/install-ataverse-remote.sh",
-  "installCommand": "curl -fsSL https://github.com/dinilsdesktopapps/apps/releases/download/ataverse-linux-v1.0.1/install-ataverse-remote.sh | bash",
-  "sha256": "858ad09087f0fd232b70d2a48a02e818a2fd858569da82dc560b548d1b372a84",
+  "version": "1.1.0",
+  "versionCode": 3,
+  "releaseTag": "ataverse-linux-v1.1.0",
+  "downloadUrl": "https://github.com/dinilsdesktopapps/apps/releases/download/ataverse-linux-v1.1.0/ataverse-remote-linux.tar.gz",
+  "installScriptUrl": "https://github.com/dinilsdesktopapps/apps/releases/download/ataverse-linux-v1.1.0/install-ataverse-remote.sh",
+  "installCommand": "curl -fsSL https://github.com/dinilsdesktopapps/apps/releases/download/ataverse-linux-v1.1.0/install-ataverse-remote.sh | bash",
+  "sha256": "9a55c6e06896bc969eb71f28b45291f41af893f7f0e29837ff5dfbb1548a7cf9",
   "installSha256": "4a38b0c33372eff9681fd5d96d93775d069604db059c28f998824ec0460d9a64",
-  "releaseNotes": "ATAVERSE Remote Linux v1.0.1 (versionCode 2, Blood v0.0.26 backend)",
-  "publishedAt": "2027-01-01T12:20:33Z",
+  "releaseNotes": "ATAVERSE Remote Linux v1.1.0 (versionCode 3, Tauri v2 WebKitGTK Launcher OS + Blood v0.0.26 backend)",
+  "publishedAt": "2027-01-01T15:38:01Z",
   "arch": "x86_64/arm64",
-  "backend": "blood"
+  "backend": "blood",
+  "shell": "tauri-v2"
 }
