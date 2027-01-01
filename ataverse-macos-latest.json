@@ -1,10 +1,11 @@
 {
-  "version": "1.0.1",
-  "versionCode": 2,
-  "releaseTag": "ataverse-macos-v1.0.1",
-  "downloadUrl": "https://github.com/dinilsdesktopapps/apps/releases/download/ataverse-macos-v1.0.1/ATAVERSE-Remote-macOS-x86_64.zip",
-  "sha256": "fd0432ed69c30393752888720ca61f354352b9c890e357d559210c0eaf462144",
-  "releaseNotes": "ATAVERSE Remote macOS v1.0.1 (versionCode 2, Intel x86_64)",
-  "publishedAt": "2027-01-01T11:18:03Z",
-  "arch": "x86_64"
+  "version": "1.0.2",
+  "versionCode": 3,
+  "releaseTag": "ataverse-macos-v1.0.2",
+  "downloadUrl": "https://github.com/dinilsdesktopapps/apps/releases/download/ataverse-macos-v1.0.2/ATAVERSE-Remote-macOS-x86_64.zip",
+  "sha256": "0d6f4fd3e4e6884c74c4ccae1df8af6a7f65a5daefe9bd0259ec507845fa5183",
+  "releaseNotes": "ATAVERSE Remote macOS v1.0.2 (versionCode 3, Blood v0.0.26 backend, zero Swift)",
+  "publishedAt": "2027-01-01T12:28:00Z",
+  "arch": "arm64",
+  "backend": "blood"
 }
