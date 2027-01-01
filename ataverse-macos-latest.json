@@ -1,0 +1,10 @@
+{
+  "version": "1.0.0",
+  "versionCode": 1,
+  "releaseTag": "ataverse-macos-v1.0.0",
+  "downloadUrl": "https://github.com/dinilsdesktopapps/apps/releases/download/ataverse-macos-v1.0.0/ATAVERSE-Remote-macOS-x86_64.zip",
+  "sha256": "e104b9d0fe3cdfee12a22fc9859feb2e449851682b9f11050fa7154493d97e08",
+  "releaseNotes": "ATAVERSE Remote macOS v1.0.0 (versionCode 1, Intel x86_64)",
+  "publishedAt": "2027-01-01T10:02:17Z",
+  "arch": "x86_64"
+}
