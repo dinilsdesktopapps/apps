@@ -3,8 +3,8 @@
   "versionCode": 13,
   "releaseTag": "macos-v1.3.0",
   "downloadUrl": "https://github.com/dinilsdesktopapps/apps/releases/download/macos-v1.3.0/ATAX-Remote-macOS-universal.zip",
-  "sha256": "154e39c49a9134ac5f2b8650eb0b9df6d344c3fbc63cc8af8cd7ee1eb2646baf",
-  "releaseNotes": "ATAX Remote macOS v1.3.0 (versionCode 13, Universal arm64 + x86_64): Full ATAX application (Neura, Techne, Agora, Settings), independent loopback Local MCP Server, and @atax/shared-core v1.0.0 parity.",
-  "publishedAt": "2026-12-27T09:26:23Z",
+  "sha256": "423958547ce7770781461fcdd44fff886cc593c4bebc3e63ce7ba9a61aec80a5",
+  "releaseNotes": "ATAX Remote macOS v1.3.0 (versionCode 13, universal)",
+  "publishedAt": "2027-01-01T09:42:47Z",
   "arch": "universal"
 }
